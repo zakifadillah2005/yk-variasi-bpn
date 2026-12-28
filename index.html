@@ -4,163 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YK Variasi BPN | Automotive Accessories</title>
+<title>YK Variasi BPN | Variasi & Aksesoris Mobil</title>
 <style>
+:root{--red:#e5262d;--dark:#101010;--panel:#191919;--muted:#aaa;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#101010;color:#fff;line-height:1.6}
-header{background:#090909;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #292929}
-.logo{font-size:25px;font-weight:900;color:#ed2525}
-.logo span{color:white}
-nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
-nav a:hover{color:#ed2525}
-.hero{min-height:510px;padding:100px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 20%,rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80') center/cover}
+body{font-family:Arial,sans-serif;background:var(--dark);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#090909;border-bottom:1px solid #292929}
+.nav{max-width:1250px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;white-space:nowrap}
+.logo b{color:var(--red)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:530px;display:flex;align-items:center;padding:80px max(7%,calc((100% - 1150px)/2));background:linear-gradient(90deg,#080808 5%,rgba(0,0,0,.83) 48%,rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover}
 .hero-content{max-width:650px}
-.tag{color:#ed2525;font-weight:bold;letter-spacing:3px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:15px 0}
-h1 span{color:#ed2525}
-.hero p{color:#ccc;margin-bottom:25px}
-.btn{display:inline-block;background:#ed2525;color:white;padding:12px 22px;border-radius:5px;text-decoration:none;font-weight:bold}
-.btn:hover{background:#bd1515}
-section{padding:65px 8%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:32px}
-.section-title p{color:#999}
-.products{background:#171717}
-.search{display:flex;gap:10px;max-width:600px;margin:0 auto 25px}
-.search input,.search select{padding:13px;background:#242424;color:white;border:1px solid #444;border-radius:5px;width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#222;border-radius:8px;overflow:hidden;border:1px solid #333}
-.card img{width:100%;height:170px;object-fit:cover}
-.card-content{padding:17px}
-.card h3{margin-bottom:6px}
-.card p{font-size:13px;color:#aaa;margin-bottom:12px}
-.card a{color:#ed2525;text-decoration:none;font-weight:bold}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.service{background:#202020;padding:25px;border-left:3px solid #ed2525;border-radius:5px}
-.service h3{margin-bottom:8px}
-.service p{color:#aaa;font-size:14px}
-.about{background:#171717;text-align:center}
-.about p{max-width:750px;margin:auto;color:#bbb}
+.eyebrow{color:var(--red);font-size:13px;font-weight:bold;letter-spacing:4px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:17px 0}
+.hero h1 span{color:var(--red)}
+.hero p{color:#ccc;max-width:520px;margin-bottom:25px}
+.btn{display:inline-block;border:0;border-radius:4px;background:var(--red);color:white;padding:12px 20px;font-weight:bold;font-size:13px}
+.btn:hover{background:#bd171d}
+.btn-outline{background:transparent;border:1px solid var(--red)}
+.container{max-width:1150px;margin:auto;padding:65px 22px}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head small{color:var(--red);font-weight:bold;letter-spacing:3px}
+.section-head h2{font-size:32px;margin:5px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.vehicle-section{background:#151515}
+.vehicle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.vehicle{background:#222;border:1px solid #333;border-radius:7px;padding:18px}
+.vehicle strong{display:block;font-size:17px}
+.vehicle span{color:#aaa;font-size:13px}
+.vehicle:hover{border-color:var(--red)}
+.filter-box{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:25px}
+.field{width:100%;background:#222;border:1px solid #3b3b3b;color:white;border-radius:5px;padding:12px;outline:none}
+.field:focus{border-color:var(--red)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{background:#1b1b1b;border:1px solid #303030;border-radius:7px;overflow:hidden}
+.product img{width:100%;height:175px;object-fit:cover;background:#292929}
+.product-info{padding:16px}
+.product-info small{color:var(--red)}
+.product-info h3{font-size:17px;margin:5px 0}
+.product-info p{font-size:13px;color:#aaa;min-height:40px}
+.product-info a{display:inline-block;margin-top:12px;color:#ff555a;font-weight:bold;font-size:13px}
+.empty{text-align:center;color:#aaa;padding:35px;grid-column:1/-1}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.service{padding:24px;background:#1b1b1b;border-left:3px solid var(--red);border-radius:5px}
+.service h3{margin-bottom:7px}
+.service p{font-size:14px;color:#aaa}
+.about{background:#171717}
+.about-content{max-width:760px;margin:auto;text-align:center;color:#bbb}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gallery img{width:100%;height:210px;object-fit:cover;border-radius:5px}
+.request{background:#171717}
+.request-form{max-width:650px;margin:auto;display:grid;gap:12px}
+.request-form textarea{min-height:100px;resize:vertical}
 .contact{text-align:center}
-.contact p{color:#bbb;margin:8px 0}
-.wa-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-footer{padding:25px;text-align:center;background:#080808;color:#888;font-size:13px}
-@media(max-width:650px){
- header{flex-direction:column;gap:10px}
- nav a{margin:0 7px;font-size:12px}
- .hero{min-height:430px;padding:75px 7%}
- section{padding:50px 6%}
- .search{flex-direction:column}
+.contact p{color:#bbb;margin:8px}
+.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.owner{background:#171717}
+.owner-box{max-width:650px;margin:auto;background:#222;border:1px solid #333;border-radius:7px;padding:22px}
+.owner-box h3{margin-bottom:12px}
+.owner-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.owner-note{color:#aaa;font-size:12px;margin-top:15px}
+footer{background:#080808;text-align:center;padding:25px;color:#888;font-size:13px}
+@media(max-width:760px){
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:62px;left:0;right:0;background:#090909;padding:20px;flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}
+ .filter-box{grid-template-columns:1fr 1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .hero{min-height:460px}
 }
+@media(max-width:460px){.filter-box{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">YK <span>VARIASI BPN</span></div>
- <nav>
-  <a href="#home">Beranda</a>
-  <a href="#produk">Produk</a>
-  <a href="#layanan">Layanan</a>
-  <a href="#tentang">Tentang</a>
-  <a href="#kontak">Kontak</a>
- </nav>
+ <div class="nav">
+  <a class="logo" href="#home">YK <b>VARIASI BPN</b></a>
+  <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+   <a href="#home">Beranda</a>
+   <a href="#kendaraan">Kendaraan</a>
+   <a href="#produk">Produk</a>
+   <a href="#layanan">Layanan</a>
+   <a href="#tentang">Tentang Kami</a>
+   <a href="#galeri">Galeri</a>
+   <a href="#kontak">Kontak</a>
+   <a href="#owner">Owner</a>
+  </nav>
+ </div>
 </header>
 
 <main>
 <section class="hero" id="home">
  <div class="hero-content">
-  <div class="tag">AUTOMOTIVE ACCESSORIES</div>
+  <div class="eyebrow">AUTOMOTIVE ACCESSORIES • BALIKPAPAN</div>
   <h1>UPGRADE YOUR CAR,<br><span>UPGRADE YOUR STYLE.</span></h1>
-  <p>Temukan berbagai aksesoris dan kebutuhan variasi mobil untuk meningkatkan tampilan serta kenyamanan kendaraanmu.</p>
+  <p>Lengkapi kebutuhan variasi dan aksesoris mobilmu. Temukan produk yang sesuai dengan kendaraan dan gaya berkendaramu.</p>
   <a class="btn" href="#produk">JELAJAHI PRODUK</a>
+  <a class="btn btn-outline" href="#kontak">HUBUNGI KAMI</a>
  </div>
 </section>
 
-<section class="products" id="produk">
- <div class="section-title">
-  <h2>PRODUK KAMI</h2>
-  <p>Pilihan aksesoris untuk kendaraan kesayanganmu.</p>
+<section class="vehicle-section" id="kendaraan">
+ <div class="container">
+  <div class="section-head">
+   <small>PILIH KENDARAAN</small>
+   <h2>CARI VARIASI MOBILMU</h2>
+   <p>Pilihan beberapa mobil yang banyak digunakan di Indonesia.</p>
+  </div>
+  <div class="vehicle-grid">
+   <div class="vehicle"><strong>Toyota Avanza</strong><span>MPV • Toyota</span></div>
+   <div class="vehicle"><strong>Daihatsu Xenia</strong><span>MPV • Daihatsu</span></div>
+   <div class="vehicle"><strong>Honda Brio</strong><span>Hatchback • Honda</span></div>
+   <div class="vehicle"><strong>Toyota Innova</strong><span>MPV • Toyota</span></div>
+   <div class="vehicle"><strong>Mitsubishi Xpander</strong><span>MPV • Mitsubishi</span></div>
+   <div class="vehicle"><strong>Honda HR-V</strong><span>SUV • Honda</span></div>
+   <div class="vehicle"><strong>Toyota Fortuner</strong><span>SUV • Toyota</span></div>
+   <div class="vehicle"><strong>Mitsubishi Pajero Sport</strong><span>SUV • Mitsubishi</span></div>
+  </div>
  </div>
- <div class="search">
-  <input id="search" type="search" placeholder="Cari produk..." oninput="filterProducts()">
-  <select id="category" onchange="filterProducts()">
-   <option value="all">Semua kategori</option>
-   <option value="Interior">Interior</option>
-   <option value="Eksterior">Eksterior</option>
-   <option value="Elektronik">Elektronik</option>
-   <option value="Aksesoris">Aksesoris</option>
+</section>
+
+<section class="container" id="produk">
+ <div class="section-head">
+  <small>PRODUCT CATALOG</small>
+  <h2>PRODUK KAMI</h2>
+  <p>Cari produk berdasarkan nama, kategori, atau kendaraan.</p>
+ </div>
+ <div class="filter-box">
+  <input class="field" id="search" placeholder="Cari nama produk..." oninput="renderProducts()">
+  <select class="field" id="category" onchange="renderProducts()">
+   <option value="">Semua kategori</option>
+   <option>Interior</option><option>Eksterior</option><option>Elektronik</option><option>Aksesoris</option>
+  </select>
+  <select class="field" id="brand" onchange="renderProducts()">
+   <option value="">Semua merek mobil</option>
+   <option>Toyota</option><option>Daihatsu</option><option>Honda</option><option>Mitsubishi</option>
+  </select>
+  <select class="field" id="year" onchange="renderProducts()">
+   <option value="">Semua tahun</option>
+   <option>2020–2022</option><option>2023–2024</option><option>2025–2026</option>
   </select>
  </div>
- <div class="grid" id="productGrid"></div>
+ <div class="products" id="productList"></div>
 </section>
 
-<section id="layanan">
- <div class="section-title">
-  <h2>LAYANAN KAMI</h2>
-  <p>Kebutuhan variasi mobil dalam satu tempat.</p>
- </div>
- <div class="services">
-  <div class="service"><h3>Variasi Interior</h3><p>Aksesoris untuk meningkatkan kenyamanan dan tampilan interior mobil.</p></div>
-  <div class="service"><h3>Variasi Eksterior</h3><p>Berbagai pilihan aksesoris untuk mempercantik tampilan luar kendaraan.</p></div>
-  <div class="service"><h3>Aksesoris Mobil</h3><p>Pilihan perlengkapan dan aksesoris sesuai kebutuhan kendaraan.</p></div>
+<section class="vehicle-section" id="layanan">
+ <div class="container">
+  <div class="section-head">
+   <small>OUR SERVICES</small><h2>LAYANAN KAMI</h2>
+   <p>Membantu kebutuhan variasi kendaraanmu.</p>
+  </div>
+  <div class="services">
+   <div class="service"><h3>Variasi Interior</h3><p>Aksesoris untuk meningkatkan kenyamanan dan tampilan bagian dalam mobil.</p></div>
+   <div class="service"><h3>Variasi Eksterior</h3><p>Perlengkapan untuk mempercantik tampilan luar kendaraan.</p></div>
+   <div class="service"><h3>Elektronik Mobil</h3><p>Berbagai kebutuhan perangkat elektronik dan hiburan kendaraan.</p></div>
+   <div class="service"><h3>Konsultasi Produk</h3><p>Bantu pilih produk sesuai jenis dan model kendaraanmu.</p></div>
+  </div>
  </div>
 </section>
 
 <section class="about" id="tentang">
- <div class="section-title"><h2>TENTANG YK VARIASI BPN</h2></div>
- <p>YK Variasi BPN hadir untuk membantu memenuhi kebutuhan aksesoris dan variasi kendaraanmu. Kami menyediakan berbagai pilihan produk untuk menunjang tampilan dan kenyamanan mobil.</p>
+ <div class="container">
+  <div class="section-head"><small>ABOUT US</small><h2>TENTANG YK VARIASI BPN</h2></div>
+  <div class="about-content">
+   <p>YK Variasi BPN hadir untuk membantu memenuhi kebutuhan variasi dan aksesoris kendaraan. Kami menyediakan pilihan produk untuk berbagai jenis mobil, mulai dari MPV, hatchback, hingga SUV.</p>
+   <p style="margin-top:12px">Hubungi kami untuk mendapatkan informasi produk dan konsultasi kebutuhan variasi mobilmu.</p>
+  </div>
+ </div>
 </section>
 
-<section class="contact" id="kontak">
- <div class="section-title">
-  <h2>HUBUNGI KAMI</h2>
-  <p>Silakan hubungi kami untuk informasi produk dan pemesanan.</p>
+<section class="container" id="galeri">
+ <div class="section-head"><small>OUR GALLERY</small><h2>GALERI</h2><p>Inspirasi tampilan dan aksesoris kendaraan.</p></div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80" alt="Inspirasi mobil" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Mobil" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=700&q=80" alt="Mobil" loading="lazy">
  </div>
- <div class="wa-buttons">
-  <a class="btn" href="https://wa.me/6285348033302" target="_blank">WhatsApp 1</a>
-  <a class="btn" href="https://wa.me/6281254725195" target="_blank">WhatsApp 2</a>
+</section>
+
+<section class="request" id="request">
+ <div class="container">
+  <div class="section-head"><small>PRODUCT REQUEST</small><h2>REQUEST BARANG</h2><p>Belum menemukan produk yang dicari? Kirim permintaan kepada kami.</p></div>
+  <form class="request-form" onsubmit="sendRequest(event)">
+   <input class="field" id="reqName" placeholder="Nama kamu" required>
+   <input class="field" id="reqCar" placeholder="Mobil dan tahun kendaraan" required>
+   <input class="field" id="reqProduct" placeholder="Nama barang yang dicari" required>
+   <textarea class="field" id="reqDetail" placeholder="Detail atau keterangan tambahan"></textarea>
+   <button class="btn" type="submit">KIRIM REQUEST VIA WHATSAPP</button>
+  </form>
+ </div>
+</section>
+
+<section class="container contact" id="kontak">
+ <div class="section-head"><small>CONTACT US</small><h2>HUBUNGI KAMI</h2><p>Silakan hubungi YK Variasi BPN untuk informasi dan pemesanan.</p></div>
+ <p>WhatsApp 1: 0853-4803-3302</p>
+ <p>WhatsApp 2: 0812-5472-5195</p>
+ <p>Instagram: @ykvariasi_bpn</p>
+ <p>TikTok: @ykvariasi_bpn</p>
+ <div class="contact-actions">
+  <a class="btn" href="https://wa.me/6285348033302" target="_blank">WHATSAPP 1</a>
+  <a class="btn" href="https://wa.me/6281254725195" target="_blank">WHATSAPP 2</a>
+  <a class="btn btn-outline" href="https://www.instagram.com/ykvariasi_bpn/" target="_blank">INSTAGRAM</a>
+ </div>
+</section>
+
+<section class="owner" id="owner">
+ <div class="container">
+  <div class="section-head"><small>OWNER AREA</small><h2>PENGELOLAAN KATALOG</h2><p>Kelola data produk pada browser ini.</p></div>
+  <div class="owner-box">
+   <h3>Tambah Produk</h3>
+   <form id="ownerForm">
+    <input class="field" id="newName" placeholder="Nama produk" required>
+    <select class="field" id="newCategory" style="margin-top:10px">
+     <option>Interior</option><option>Eksterior</option><option>Elektronik</option><option>Aksesoris</option>
+    </select>
+    <input class="field" id="newBrand" placeholder="Merek mobil (contoh: Toyota)" style="margin-top:10px">
+    <select class="field" id="newYear" style="margin-top:10px">
+     <option>2020–2022</option><option>2023–2024</option><option>2025–2026</option>
+    </select>
+    <input class="field" id="newImage" placeholder="URL gambar produk (opsional)" style="margin-top:10px">
+    <textarea class="field" id="newDescription" placeholder="Deskripsi produk" style="margin-top:10px"></textarea>
+    <button class="btn" type="submit" style="margin-top:10px">TAMBAH PRODUK</button>
+   </form>
+   <div class="owner-actions">
+    <button class="btn btn-outline" onclick="exportProducts()">EKSPOR KATALOG</button>
+    <label class="btn btn-outline">IMPOR KATALOG<input type="file" accept=".json,application/json" onchange="importProducts(event)" hidden></label>
+    <button class="btn btn-outline" onclick="resetProducts()">RESET CONTOH</button>
+   </div>
+   <p class="owner-note">Catatan: perubahan katalog disimpan di browser yang digunakan. Agar perubahan tampil bagi semua pengunjung, ekspor katalog lalu perbarui data pada kode website. Halaman ini bukan sistem admin dengan autentikasi aman.</p>
+  </div>
  </div>
 </section>
 </main>
 
-<footer>
- © 2026 YK Variasi BPN. All Rights Reserved.
-</footer>
+<footer>© 2026 YK Variasi BPN. All Rights Reserved.</footer>
 
 <script>
-const products = [
- {name:"Aksesoris Interior Mobil",category:"Interior",description:"Pilihan aksesoris untuk interior kendaraan.",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"},
- {name:"Aksesoris Eksterior Mobil",category:"Eksterior",description:"Perlengkapan untuk tampilan luar mobil.",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"},
- {name:"Audio Mobil",category:"Elektronik",description:"Perangkat audio untuk hiburan berkendara.",image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600"},
- {name:"Lampu Mobil",category:"Elektronik",description:"Pilihan perlengkapan pencahayaan kendaraan.",image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=600"},
- {name:"Aksesoris Dashboard",category:"Interior",description:"Pelengkap tampilan dashboard kendaraan.",image:"https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600"},
- {name:"Perlengkapan Mobil",category:"Aksesoris",description:"Berbagai kebutuhan tambahan kendaraan.",image:"https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=600"}
+const starterProducts=[
+ {name:"Karpet Mobil",category:"Interior",brand:"Toyota",year:"2023–2024",description:"Pilihan karpet untuk kebutuhan interior mobil.",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cover Jok Mobil",category:"Interior",brand:"Honda",year:"2020–2022",description:"Aksesoris interior untuk tampilan kabin.",image:"https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=700&q=80"},
+ {name:"Aksesoris Eksterior",category:"Eksterior",brand:"Mitsubishi",year:"2025–2026",description:"Pelengkap tampilan bagian luar kendaraan.",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"},
+ {name:"Audio Mobil",category:"Elektronik",brand:"Toyota",year:"2023–2024",description:"Perangkat hiburan untuk kendaraan.",image:"https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=700&q=80"},
+ {name:"Lampu Mobil",category:"Elektronik",brand:"Daihatsu",year:"2020–2022",description:"Perlengkapan pencahayaan kendaraan.",image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Aksesoris Dashboard",category:"Aksesoris",brand:"Honda",year:"2025–2026",description:"Pelengkap tampilan dashboard mobil.",image:"https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=700&q=80"}
 ];
-
-function render(items){
- const grid=document.getElementById("productGrid");
- grid.innerHTML="";
- if(!items.length){grid.innerHTML="<p>Produk tidak ditemukan.</p>";return;}
- items.forEach(p=>{
-  grid.innerHTML+=`
-   <article class="card">
-    <img src="${p.image}" alt="${p.name}" loading="lazy">
-    <div class="card-content">
-     <h3>${p.name}</h3>
-     <p>${p.description}</p>
-     <a href="https://wa.me/6281254725195?text=${encodeURIComponent("Halo YK Variasi BPN, saya ingin bertanya tentang "+p.name)}" target="_blank">Tanya Produk →</a>
-    </div>
-   </article>`;
- });
+let products=loadProducts();
+function loadProducts(){
+ try{return JSON.parse(localStorage.getItem("ykProducts"))||starterProducts.slice()}
+ catch(e){return starterProducts.slice()}
 }
-function filterProducts(){
+function saveProducts(){localStorage.setItem("ykProducts",JSON.stringify(products))}
+function renderProducts(){
  const q=document.getElementById("search").value.toLowerCase();
  const c=document.getElementById("category").value;
- render(products.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(c==="all"||p.category===c)));
+ const b=document.getElementById("brand").value;
+ const y=document.getElementById("year").value;
+ const list=products.filter(p=>
+  (p.name+" "+p.description).toLowerCase().includes(q)&&
+  (!c||p.category===c)&&(!b||p.brand===b)&&(!y||p.year===y)
+ );
+ const root=document.getElementById("productList");
+ root.innerHTML="";
+ if(!list.length){root.innerHTML='<div class="empty">Produk tidak ditemukan.</div>';return}
+ list.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="product";
+  const img=document.createElement("img");
+  img.src=p.image||"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80";
+  img.alt=p.name;img.loading="lazy";
+  const info=document.createElement("div");info.className="product-info";
+  const small=document.createElement("small");small.textContent=p.category+" • "+(p.brand||"Umum");
+  const h=document.createElement("h3");h.textContent=p.name;
+  const desc=document.createElement("p");desc.textContent=p.description||"Hubungi kami untuk informasi produk.";
+  const a=document.createElement("a");a.textContent="TANYA PRODUK →";
+  a.href="https://wa.me/6281254725195?text="+encodeURIComponent("Halo YK Variasi BPN, saya ingin bertanya tentang "+p.name);
+  a.target="_blank";
+  info.append(small,h,desc,a);card.append(img,info);root.append(card);
+ });
 }
-render(products);
+function sendRequest(e){
+ e.preventDefault();
+ const message="Halo YK Variasi BPN, saya ingin request barang.%0ANama: "+encodeURIComponent(document.getElementById("reqName").value)+"%0AMobil: "+encodeURIComponent(document.getElementById("reqCar").value)+"%0ABarang: "+encodeURIComponent(document.getElementById("reqProduct").value)+"%0ADetail: "+encodeURIComponent(document.getElementById("reqDetail").value);
+ window.open("https://wa.me/6281254725195?text="+message,"_blank");
+}
+document.getElementById("ownerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ products.push({
+  name:document.getElementById("newName").value,
+  category:document.getElementById("newCategory").value,
+  brand:document.getElementById("newBrand").value,
+  year:document.getElementById("newYear").value,
+  image:document.getElementById("newImage").value,
+  description:document.getElementById("newDescription").value
+ });
+ saveProducts();renderProducts();e.target.reset();alert("Produk tersimpan di browser ini.");
+});
+function exportProducts(){
+ const blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="katalog-yk-variasi.json";a.click();URL.revokeObjectURL(url);
+}
+function importProducts(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw Error();
+   products=data;saveProducts();renderProducts();alert("Katalog berhasil diimpor.");
+  }catch(err){alert("File JSON tidak valid.");}
+ };
+ reader.readAsText(file);
+}
+function resetProducts(){
+ if(confirm("Kembalikan katalog ke data contoh?")){
+  products=starterProducts.slice();saveProducts();renderProducts();
+ }
+}
+renderProducts();
 </script>
 </body>
 </html>
