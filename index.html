@@ -37,7 +37,7 @@ nav a:hover{color:var(--red)}
 .section-head p{color:var(--muted);font-size:14px}
 .vehicle-section{background:#151515}
 .vehicle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.vehicle{background:#222;border:1px solid #333;border-radius:7px;padding:18px}
+.vehicle{background:#222;border:1px solid #333;border-radius:7px;overflow:hidden;padding:0;transition:.2s}.vehicle img{display:block;width:100%;height:145px;object-fit:cover}.vehicle strong,.vehicle span{margin-left:15px;margin-right:15px}.vehicle strong{margin-top:10px}.vehicle span{display:block;margin-bottom:14px}.vehicle:hover{transform:translateY(-3px);border-color:var(--red)}
 .vehicle strong{display:block;font-size:17px}
 .vehicle span{color:#aaa;font-size:13px}
 .vehicle:hover{border-color:var(--red)}
@@ -119,17 +119,17 @@ footer{background:#080808;text-align:center;padding:25px;color:#888;font-size:13
   <div class="section-head">
    <small>PILIH KENDARAAN</small>
    <h2>CARI VARIASI MOBILMU</h2>
-   <p>Pilihan beberapa mobil yang banyak digunakan di Indonesia.</p>
+   <p>Pilihan beberapa mobil yang banyak digunakan di Indonesia.</p><p style="font-size:11px;color:#777;margin-top:8px">Foto kendaraan: Wikimedia Commons (lisensi mengikuti masing-masing foto).</p>
   </div>
   <div class="vehicle-grid">
-   <div class="vehicle"><strong>Toyota Avanza</strong><span>MPV • Toyota</span></div>
-   <div class="vehicle"><strong>Daihatsu Xenia</strong><span>MPV • Daihatsu</span></div>
-   <div class="vehicle"><strong>Honda Brio</strong><span>Hatchback • Honda</span></div>
-   <div class="vehicle"><strong>Toyota Innova</strong><span>MPV • Toyota</span></div>
-   <div class="vehicle"><strong>Mitsubishi Xpander</strong><span>MPV • Mitsubishi</span></div>
-   <div class="vehicle"><strong>Honda HR-V</strong><span>SUV • Honda</span></div>
-   <div class="vehicle"><strong>Toyota Fortuner</strong><span>SUV • Toyota</span></div>
-   <div class="vehicle"><strong>Mitsubishi Pajero Sport</strong><span>SUV • Mitsubishi</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Avanza_(Front)_(4),_Jakarta,_Indonesia.jpg" alt="Toyota Avanza" loading="lazy"><strong>Toyota Avanza</strong><span>MPV • Toyota</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Daihatsu_Xenia_(Front),_Jakarta,_Indonesia.jpg" alt="Daihatsu Xenia" loading="lazy"><strong>Daihatsu Xenia</strong><span>MPV • Daihatsu</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda_Brio_(Front),_Jakarta,_Indonesia.jpg" alt="Honda Brio" loading="lazy"><strong>Honda Brio</strong><span>Hatchback • Honda</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Kijang_Innova_(Front),_Jakarta,_Indonesia.jpg" alt="Toyota Innova" loading="lazy"><strong>Toyota Innova</strong><span>MPV • Toyota</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2021_Mitsubishi_Xpander_Ultimate_facelift_(Indonesia)_front_view_01.jpg" alt="Mitsubishi Xpander" loading="lazy"><strong>Mitsubishi Xpander</strong><span>MPV • Mitsubishi</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda_HR-V_(Front),_Jakarta,_Indonesia.jpg" alt="Honda HR-V" loading="lazy"><strong>Honda HR-V</strong><span>SUV • Honda</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_view_of_Mitsubishi_Pajero_Sport_(QF)_and_Toyota_Fortuner_(AN150)_in_Indonesia.jpg" alt="Toyota Fortuner" loading="lazy"><strong>Toyota Fortuner</strong><span>SUV • Toyota</span></div>
+   <div class="vehicle"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_view_of_Mitsubishi_Pajero_Sport_(QF)_and_Toyota_Fortuner_(AN150)_in_Indonesia.jpg" alt="Mitsubishi Pajero Sport" loading="lazy"><strong>Mitsubishi Pajero Sport</strong><span>SUV • Mitsubishi</span></div>
   </div>
  </div>
 </section>
