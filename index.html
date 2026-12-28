@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YK Variasi BPN | Automotive Accessories</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#101010;color:#fff;line-height:1.6}
+header{background:#090909;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;color:#ed2525}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#ed2525}
+.hero{min-height:510px;padding:100px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 20%,rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero-content{max-width:650px}
+.tag{color:#ed2525;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:15px 0}
+h1 span{color:#ed2525}
+.hero p{color:#ccc;margin-bottom:25px}
+.btn{display:inline-block;background:#ed2525;color:white;padding:12px 22px;border-radius:5px;text-decoration:none;font-weight:bold}
+.btn:hover{background:#bd1515}
+section{padding:65px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px}
+.section-title p{color:#999}
+.products{background:#171717}
+.search{display:flex;gap:10px;max-width:600px;margin:0 auto 25px}
+.search input,.search select{padding:13px;background:#242424;color:white;border:1px solid #444;border-radius:5px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#222;border-radius:8px;overflow:hidden;border:1px solid #333}
+.card img{width:100%;height:170px;object-fit:cover}
+.card-content{padding:17px}
+.card h3{margin-bottom:6px}
+.card p{font-size:13px;color:#aaa;margin-bottom:12px}
+.card a{color:#ed2525;text-decoration:none;font-weight:bold}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.service{background:#202020;padding:25px;border-left:3px solid #ed2525;border-radius:5px}
+.service h3{margin-bottom:8px}
+.service p{color:#aaa;font-size:14px}
+.about{background:#171717;text-align:center}
+.about p{max-width:750px;margin:auto;color:#bbb}
+.contact{text-align:center}
+.contact p{color:#bbb;margin:8px 0}
+.wa-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{padding:25px;text-align:center;background:#080808;color:#888;font-size:13px}
+@media(max-width:650px){
+ header{flex-direction:column;gap:10px}
+ nav a{margin:0 7px;font-size:12px}
+ .hero{min-height:430px;padding:75px 7%}
+ section{padding:50px 6%}
+ .search{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">YK <span>VARIASI BPN</span></div>
+ <nav>
+  <a href="#home">Beranda</a>
+  <a href="#produk">Produk</a>
+  <a href="#layanan">Layanan</a>
+  <a href="#tentang">Tentang</a>
+  <a href="#kontak">Kontak</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">AUTOMOTIVE ACCESSORIES</div>
+  <h1>UPGRADE YOUR CAR,<br><span>UPGRADE YOUR STYLE.</span></h1>
+  <p>Temukan berbagai aksesoris dan kebutuhan variasi mobil untuk meningkatkan tampilan serta kenyamanan kendaraanmu.</p>
+  <a class="btn" href="#produk">JELAJAHI PRODUK</a>
+ </div>
+</section>
+
+<section class="products" id="produk">
+ <div class="section-title">
+  <h2>PRODUK KAMI</h2>
+  <p>Pilihan aksesoris untuk kendaraan kesayanganmu.</p>
+ </div>
+ <div class="search">
+  <input id="search" type="search" placeholder="Cari produk..." oninput="filterProducts()">
+  <select id="category" onchange="filterProducts()">
+   <option value="all">Semua kategori</option>
+   <option value="Interior">Interior</option>
+   <option value="Eksterior">Eksterior</option>
+   <option value="Elektronik">Elektronik</option>
+   <option value="Aksesoris">Aksesoris</option>
+  </select>
+ </div>
+ <div class="grid" id="productGrid"></div>
+</section>
+
+<section id="layanan">
+ <div class="section-title">
+  <h2>LAYANAN KAMI</h2>
+  <p>Kebutuhan variasi mobil dalam satu tempat.</p>
+ </div>
+ <div class="services">
+  <div class="service"><h3>Variasi Interior</h3><p>Aksesoris untuk meningkatkan kenyamanan dan tampilan interior mobil.</p></div>
+  <div class="service"><h3>Variasi Eksterior</h3><p>Berbagai pilihan aksesoris untuk mempercantik tampilan luar kendaraan.</p></div>
+  <div class="service"><h3>Aksesoris Mobil</h3><p>Pilihan perlengkapan dan aksesoris sesuai kebutuhan kendaraan.</p></div>
+ </div>
+</section>
+
+<section class="about" id="tentang">
+ <div class="section-title"><h2>TENTANG YK VARIASI BPN</h2></div>
+ <p>YK Variasi BPN hadir untuk membantu memenuhi kebutuhan aksesoris dan variasi kendaraanmu. Kami menyediakan berbagai pilihan produk untuk menunjang tampilan dan kenyamanan mobil.</p>
+</section>
+
+<section class="contact" id="kontak">
+ <div class="section-title">
+  <h2>HUBUNGI KAMI</h2>
+  <p>Silakan hubungi kami untuk informasi produk dan pemesanan.</p>
+ </div>
+ <div class="wa-buttons">
+  <a class="btn" href="https://wa.me/6285348033302" target="_blank">WhatsApp 1</a>
+  <a class="btn" href="https://wa.me/6281254725195" target="_blank">WhatsApp 2</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ © 2026 YK Variasi BPN. All Rights Reserved.
+</footer>
+
+<script>
+const products = [
+ {name:"Aksesoris Interior Mobil",category:"Interior",description:"Pilihan aksesoris untuk interior kendaraan.",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"},
+ {name:"Aksesoris Eksterior Mobil",category:"Eksterior",description:"Perlengkapan untuk tampilan luar mobil.",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"},
+ {name:"Audio Mobil",category:"Elektronik",description:"Perangkat audio untuk hiburan berkendara.",image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600"},
+ {name:"Lampu Mobil",category:"Elektronik",description:"Pilihan perlengkapan pencahayaan kendaraan.",image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=600"},
+ {name:"Aksesoris Dashboard",category:"Interior",description:"Pelengkap tampilan dashboard kendaraan.",image:"https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600"},
+ {name:"Perlengkapan Mobil",category:"Aksesoris",description:"Berbagai kebutuhan tambahan kendaraan.",image:"https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=600"}
+];
+
+function render(items){
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML="";
+ if(!items.length){grid.innerHTML="<p>Produk tidak ditemukan.</p>";return;}
+ items.forEach(p=>{
+  grid.innerHTML+=`
+   <article class="card">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <div class="card-content">
+     <h3>${p.name}</h3>
+     <p>${p.description}</p>
+     <a href="https://wa.me/6281254725195?text=${encodeURIComponent("Halo YK Variasi BPN, saya ingin bertanya tentang "+p.name)}" target="_blank">Tanya Produk →</a>
+    </div>
+   </article>`;
+ });
+}
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const c=document.getElementById("category").value;
+ render(products.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(c==="all"||p.category===c)));
+}
+render(products);
+</script>
+</body>
+</html>
